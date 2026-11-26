@@ -35,7 +35,7 @@ def start():#Must call at the begin
     #     cursor.execute(
     #         """
     #         CREATE TABLE if not exists users
-    #         (id INTEGER primary key, userName TEXT, password TEXT)
+    #         (id INTEGER primary key, userName TEXT, admin TEXT)
     #         """
     #     )
     # Note: change later for incript password
@@ -47,7 +47,7 @@ def add(database:str,*keys):
     "will add an user to the given database"
     addres = verify(database)
 
-    fullkeys = (None,)+keys
+    fullkeys =(None,) +keys
     if addres :
         temp = "(?,"
         for i in range(len(keys)):
@@ -61,7 +61,7 @@ def add(database:str,*keys):
             if database.lower() == "admin":
                 cursor.execute(
                     f"insert into adminUsers values{temp}",
-                    keys,
+                    fullkeys,
                 )
             else:
                 cursor.execute(
@@ -94,35 +94,26 @@ def display(database:str,*keys:str):
                     print(keys[i]+": ",a[i])#may return an error
 
 
+def getInfo(database:str, key,type:str)->list:
+    "will return all the information from the id or name from the db"
+    addres =  verify(database)
 
-def searchId(database:str,id:int)->tuple:#returns tuple because will only return one user/admin
-    "will search the user/admin from the given id"
-    addres =verify(database)
     if addres:
         with sqlite3.connect(addres) as con:
             cursor = con.cursor()
-            if database.lower()== 'admin':
-                cursor.execute(f"SELECT {id} from adminUsers")
-                return cursor.fetchone()
+            if database.lower() == "admin":
+                if type.lower() == "id":
+                    cursor.execute(f"SELECT * from adminUsers Where id = ?", (key,))
+                if type.lower() == "name":
+                    cursor.execute(f"SELECT * from adminUsers Where userName = ?", (key,))
             else:
-                cursor.execute(f"SELECT {id} from users")
-                return cursor.fetchone()
-        
-# bacuse is look by name could return a lot of list cointaing each the keys of each user/admin
-# admins Must not have the same userName
-# will return list of tuples 
-def searchName(database:str, name:str)->list:#use a try so there's no error display if not found
-    "will search the user/admin from the given name"
-    addres =verify(database)
-    if addres:
-        with sqlite3.connect(addres) as con:
-            cursor = con.cursor()
-            if database.lower()== 'admin':
-                cursor.execute(f"SELECT {name} from adminUsers")
-                return cursor.fetchall()
-            else:
-                cursor.execute(f"SELECT {name} from users")
-                return cursor.fetchall()
+                if type.lower() == "id":
+                    cursor.execute(f"SELECT * from users Where id = ?", (key,))
+                if type.lower() == "name":
+                    cursor.execute(f"SELECT * from users Where userName = ?", (key,))
+
+            temp = cursor.fetchall()#will return all the data that has that specifications
+            return temp
 
             
 def delete(database:str,userid:int):
