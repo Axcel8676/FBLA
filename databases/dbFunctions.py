@@ -8,12 +8,16 @@ import sqlite3 # to create the db
 # this method may only be call by the package
 def verify(database:str)->str:
     result = ""
+
     if database.lower() == "admin":
         result = "databases/admin.db"
+
     elif database.lower() =="users":
         result = "databases/users.db"
+
     else:
         print("Couldn't find database")
+
     return result
 
 def start():#Must call at the begin
@@ -98,6 +102,7 @@ def getInfo(database:str, key,type:str)->list:
     "will return all the information from the id or name from the db"
     addres =  verify(database)
     temp= []
+
     if addres:
         with sqlite3.connect(addres) as con:
             cursor = con.cursor()
@@ -105,6 +110,7 @@ def getInfo(database:str, key,type:str)->list:
             if database.lower() == "admin":
                 if type.lower() == "id":
                     cursor.execute("SELECT * from adminUsers Where id = ?", (key,))
+
                 if type.lower() == "name":
                     cursor.execute("SELECT * from adminUsers Where userName = ?", (key,))
             else:

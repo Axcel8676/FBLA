@@ -10,20 +10,13 @@
 # Your solution should help nonprofit organizations coordinate volunteers, manage service
 # opportunities, maintain records, and monitor participation while supporting the needs of both
 # volunteers and organization leaders
-
-# task 1: set up data base in which is going to be store the users to sign in(the admins)
-# done^
-
-# task 2: set up the command line application in which the firts thing is to ask for sign in or create account
-#done^
-
-
-# task 3: set up a menu in which they could interact more friendly depending on what they want to do
+# 
+# Set pasword bash on data bases
+import getpass
+import os
 from databases import dbFunctions
 from msj import commands
 
-dbFunctions.start()
-sigin = False
 #Will make sure the admin sig in
 def sigIn()->list:#retuns a list :true/false, name
     sigin = [False,""]
@@ -32,9 +25,9 @@ def sigIn()->list:#retuns a list :true/false, name
 
     if(comand.lower() == "s"):#Sigin
         userName = input("User: ")
-        password = input("Password: ")
+        password = getpass.getpass("Password: ")
         info = dbFunctions.getInfo("admin",userName,"name")
-        print(info)
+
         if info[0][1]==userName and info[0][2]==password:
             sigin[1] = info[0][1]
             sigin[0] = True
@@ -42,7 +35,7 @@ def sigIn()->list:#retuns a list :true/false, name
     elif(comand.lower()== "c"):#Create
         userName = input("Please enter a Username for the account: ")
         # needs to verify that User hasn't been selected
-        password = input("Please enter the password: ")
+        password = getpass.getpass("Please enter the password: ")
         dbFunctions.add("admin",userName,password)
 
         info = dbFunctions.getInfo("admin",userName,"name")
@@ -51,17 +44,45 @@ def sigIn()->list:#retuns a list :true/false, name
 
     return sigin
 
+dbFunctions.start()
+sigin = False
+open = True
 
-while(True):
+while(open):
     #prints the commands
     print(commands.initialOp)
-    #to verify the admin has a account
-    sig = sigIn()
+
+    sig = sigIn()#to verify the admin has a account
+
     if sig[0]:#if they log in succesfully
         name = sig[1]
 
-        while(True):
-            print(f"Welcome {name}")
-            holder = input("Command: ")
+        while(open):
+            os.system('clear')#cleanss the terminal
+            print(commands.home)
+
+            holder = input(f"{name} Command: ")
+            holder = holder.lower()
+
+            if holder=="m":
+                os.system('clear')#cleans the terminal
+
+                while(True):
+                    print(commands.volunterOp)
+                    holder = input(f"{name} Command: ")
+                    holder = holder.lower()
+
+                    if holder == "d":
+                        pass
+
+                    elif holder =="a":
+                        pass
+
+                    elif holder =="h":
+                        break
+
+            elif holder=="q":
+                open = False
+
     else:
         print("Error please try again")
