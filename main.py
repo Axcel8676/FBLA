@@ -11,7 +11,7 @@
 # opportunities, maintain records, and monitor participation while supporting the needs of both
 # volunteers and organization leaders
 
-# task 1: set up data base in which is going to be store the users to sign in(the admins) 
+# task 1: set up data base in which is going to be store the users to sign in(the admins)
 # done^
 
 # task 2: set up the command line application in which the firts thing is to ask for sign in or create account
@@ -24,12 +24,12 @@ from msj import commands
 
 dbFunctions.start()
 sigin = False
-#Will make sure the admin sig in 
+#Will make sure the admin sig in
 def sigIn()->list:#retuns a list :true/false, name
     sigin = [False,""]
-    info = []
+    info = []#temp, will store the user data
     comand = input("Comand: ")
-    
+
     if(comand.lower() == "s"):#Sigin
         userName = input("User: ")
         password = input("Password: ")
@@ -40,10 +40,10 @@ def sigIn()->list:#retuns a list :true/false, name
             sigin[0] = True
 
     elif(comand.lower()== "c"):#Create
-        adminUser = input("Please enter a Username for the account: ")
+        userName = input("Please enter a Username for the account: ")
         # needs to verify that User hasn't been selected
         password = input("Please enter the password: ")
-        dbFunctions.add("admin",adminUser,password)
+        dbFunctions.add("admin",userName,password)
 
         info = dbFunctions.getInfo("admin",userName,"name")
         sigin[1] = info[0][1]
@@ -57,8 +57,9 @@ while(True):
     print(commands.initialOp)
     #to verify the admin has a account
     sig = sigIn()
-    if sig[0]:
+    if sig[0]:#if they log in succesfully
         name = sig[1]
+
         while(True):
             print(f"Welcome {name}")
             holder = input("Command: ")
