@@ -1,9 +1,9 @@
 # will set up the table for the admins accoutns in which
 # will cointain the  id, username and password
+#TO DO : change table for correct way to store passwords
 
 import sqlite3 # to create the db
-# change the execute for the table
-# fix table to be auto for the ids
+
 
 # this method may only be call by the package
 def verify(database:str)->str:
@@ -32,20 +32,26 @@ def start():#Must call at the begin
             (id INTEGER PRIMARY KEY, userName TEXT, password TEXT)
             """
             )
-
-    # execute later
-    # with sqlite3.connect("databases/users.db") as con:
-    #     cursor = con.cursor()
-    #     cursor.execute(
-    #         """
-    #         CREATE TABLE if not exists users
-    #         (id INTEGER primary key, userName TEXT, admin TEXT)
-    #         """
-    #     )
-    # Note: change later for incript password
-
-    # with will call close and commit auto
-
+    # Will create the users data base
+    with sqlite3.connect("databases/users.db") as con:
+        cursor = con.cursor()
+        cursor.execute(
+            """
+            CREATE TABLE if not exists users
+            (id INTEGER primary key, userName TEXT,password TEXT,admin TEXT)
+            """
+        )
+    # Will create a db to store history of users
+    with sqlite3.connect("databases/history.db") as con:
+        cursor = con.cursor()
+        cursor.execute(
+            """
+            CREATE TABLE if not exist history
+            (id INTEGER primary key,date DEFAULT (datetime('now')),
+            name TEXT, user_id INTEGER , action TEXT, admin TEXT),
+            FOREIGN KEY(user_id) REFERENCES users(id)
+            """
+        )
 #they only need to write admin or users
 def add(database:str,*keys):
     "will add an user to the given database"

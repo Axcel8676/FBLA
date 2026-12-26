@@ -11,7 +11,7 @@
 # opportunities, maintain records, and monitor participation while supporting the needs of both
 # volunteers and organization leaders
 #
-# Set pasword bash on data bases
+# TO DO: set a way to see like an schedule
 import getpass
 import os
 from databases import dbFunctions
@@ -64,7 +64,7 @@ while(open):
             holder = input(f"{name} Command: ")
             holder = holder.lower()
 
-            if holder=="m":
+            if holder=="m":#manage
                 os.system('clear')#cleans the terminal
 
                 while(True):
@@ -78,10 +78,10 @@ while(open):
                     elif holder =="a":
                         pass
 
-                    elif holder =="h":
+                    elif holder =="h":#go back home
                         break
 
-            elif holder=="q":
+            elif holder=="q":#quit
                 open = False
 
     else:
